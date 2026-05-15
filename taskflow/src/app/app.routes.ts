@@ -1,0 +1,23 @@
+import { Routes } from '@angular/router';
+
+export const routes: Routes = [
+  {
+    path: '',
+    pathMatch: 'full',
+    redirectTo: 'tasks'
+  },
+  {
+    path: 'tasks',
+    loadComponent: () =>
+      import('./pages/tasks-page/tasks-page').then((m) => m.TasksPageComponent)
+  },
+  {
+    path: 'learning',
+    loadComponent: () =>
+      import('./pages/learning-page/learning-page').then((m) => m.LearningPageComponent)
+  },
+  {
+    path: '**',
+    redirectTo: 'tasks'
+  }
+];

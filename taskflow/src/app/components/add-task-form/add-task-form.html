@@ -1,0 +1,49 @@
+<section class="task-form-shell">
+  <div class="task-form-header">
+    <h3>{{ heading() }}</h3>
+    <button
+      class="collapse-task-btn"
+      type="button"
+      (click)="toggleCollapsed()">
+      {{ collapsed() ? 'Expand' : 'Collapse' }}
+    </button>
+  </div>
+
+  <p class="legacy-input-hint">
+    {{ legacyHint }}
+  </p>
+
+  @if (!collapsed()) {
+    <form
+      class="task-form"
+      [formGroup]="newTaskForm"
+      (ngSubmit)="submit()">
+      <label class="task-title-field">
+        New task
+        <input
+          class="task-title-input"
+          type="text"
+          formControlName="title"
+          placeholder="e.g. Learn addTask"/>
+      </label>
+
+      <label class="task-priority-field">
+        Priority
+        <select
+          class="task-priority-select"
+          formControlName="priority">
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+      </label>
+
+      <button
+        class="add-task-btn"
+        type="submit"
+        [disabled]="newTaskForm.invalid">
+        {{ submitLabel() }}
+      </button>
+    </form>
+  }
+</section>

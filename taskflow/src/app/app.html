@@ -1,0 +1,22 @@
+<div class="shell">
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Angular Practice Project</p>
+      <h1>{{ appName }}</h1>
+    </div>
+
+    <nav class="topnav" aria-label="Main Navigation">
+      @for (item of navItems; track item.path) {
+        <a [routerLink]="item.path" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+           class="nav-link">
+          <span>{{ item.label }}</span>
+          <small>{{ item.hint }}</small>
+        </a>
+      }
+    </nav>
+  </header>
+
+  <main class="content">
+    <router-outlet/>
+  </main>
+</div>

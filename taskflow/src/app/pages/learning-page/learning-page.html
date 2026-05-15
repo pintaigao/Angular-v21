@@ -1,0 +1,16 @@
+<section class="page">
+  <h2>Learning Track</h2>
+  <p class="subtitle">
+    这是我们接下来的学习路线图。每个步骤都会直接落地到项目代码。 This is our roadmap; each
+    step will be implemented directly in project code.
+  </p>
+
+  <ol>
+    @for (step of steps; track step.id) {
+    <li>
+      <strong>Step {{ step.id }} - {{ step.title }}</strong>
+      <span>{{ step.focus }}</span>
+    </li>
+    }
+  </ol>
+</section>

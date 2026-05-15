@@ -1,0 +1,79 @@
+<section class="page">
+  <div class="intro">
+    <p class="kicker">Project Workspace</p>
+    <h2>Tasks Board (Step 2 Signals)</h2>
+    <p>
+      本地状态由 Signals 管理，筛选结果由 computed 推导。 Local state is managed by Signals, and
+      filtered data is derived by computed.
+    </p>
+  </div>
+
+  <div class="toolbar">
+    <label class="search-field">
+      Search
+      <input
+        class="search-input"
+        type="text"
+        [value]="searchTerm()"
+        (input)="setSearchTerm($any($event.target).value)"
+        placeholder="e.g. rxjs"/>
+    </label>
+
+    <div class="filters" aria-label="Task Status Filters">
+      @for (option of statusOptions; track option.key) {
+        <button
+          class="filter-btn"
+          type="button"
+          [class.active]="statusFilter() === option.key"
+          (click)="setStatusFilter(option.key)">
+          {{ option.label }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <app-add-task-form
+    [heading]="'Create a task'"
+    [defaultPriority]="'high'"
+    [buttonText]="'Create Task'"
+    [legacyHint]="'This hint uses @Input()'"
+    [(collapsed)]="addTaskFormCollapsed"
+    (taskSubmitted)="addTask($event)"
+    (submittedLegacy)="handleLegacySubmit($event)"/>
+
+  <p class="summary">
+    <span>Total: {{ totalCount() }}</span>
+    <span>Done: {{ doneCount() }}</span>
+    <span>Open: {{ openCount() }}</span>
+  </p>
+
+  <p *ngIf="loading()"
+     class="loading-status">
+    Loading tasks...
+  </p>
+
+  <p *ngIf="errorMessage()"
+     class="error-status">
+    {{ errorMessage() }}
+  </p>
+
+  <ul class="task-list">
+    @for (task of filteredTasks(); track task.id) {
+      <li class="task-card">
+        <div>
+          <h3>{{ task.title }}</h3>
+          <p>ID: {{ task.id }}</p>
+        </div>
+        <div class="tags">
+          <span class="tag status">{{ task.status }}</span>
+          <span class="tag priority">{{ task.priority }}</span>
+        </div>
+      </li>
+    }
+  </ul>
+
+  <p *ngIf="!loading() && !errorMessage() && filteredTasks().length === 0"
+     class="no-result">
+    No matching tasks.
+  </p>
+</section>
