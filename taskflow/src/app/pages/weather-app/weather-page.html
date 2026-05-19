@@ -1,0 +1,31 @@
+<section class="page">
+  <div class="intro">
+    <p class="kicker">Practice Space</p>
+    <h2>RxJS Lab</h2>
+    <p>
+      这个页面会专门用来练 RxJS，并一步一步接入现代 Angular 能力。 This page will be used to
+      practice RxJS and gradually add modern Angular capabilities.
+    </p>
+  </div>
+
+  <label class="search-field">
+    City
+    <input
+      class="search-input"
+      type="text"
+      [value]="city()"
+      (input)="setCity($any($event.target).value)"/>
+  </label>
+
+  <p>Current city: {{ city() }}</p>
+  <p>{{ citySummary() }}</p>
+
+  <ul>
+    @for (event of cityEvents(); track event) {
+      <li>{{ event }}</li>
+    }
+  </ul>
+
+  <app-weather-message-sender/>
+  <app-weather-message-viewer/>
+</section>

@@ -8,13 +8,15 @@ export const routes: Routes = [
   },
   {
     path: 'tasks',
-    loadComponent: () =>
-      import('./pages/tasks-page/tasks-page').then((m) => m.TasksPageComponent)
+    loadComponent: () => import('./pages/tasks-page/tasks-page').then((m) => m.TasksPageComponent)
   },
   {
     path: 'learning',
-    loadComponent: () =>
-      import('./pages/learning-page/learning-page').then((m) => m.LearningPageComponent)
+    loadComponent: () => import('./pages/learning-page/learning-page').then((m) => m.LearningPageComponent)
+  },
+  {
+    path: 'rxjs-lab',
+    loadComponent: () => import('./pages/weather-app/weather-page').then((m) => m.RxjsLabPageComponent)
   },
   {
     path: '**',

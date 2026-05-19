@@ -20,7 +20,7 @@
     </label>
 
     <div class="filters" aria-label="Task Status Filters">
-      @for (option of statusOptions; track option.key) {
+      <div *ngFor="let option of statusOptions; trackBy: trackByKey">
         <button
           class="filter-btn"
           type="button"
@@ -28,7 +28,7 @@
           (click)="setStatusFilter(option.key)">
           {{ option.label }}
         </button>
-      }
+      </div>
     </div>
   </div>
 

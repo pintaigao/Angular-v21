@@ -1,5 +1,5 @@
 import { Component, computed, effect, Signal } from '@angular/core';
-import { NgIf } from '@angular/common';
+import { NgForOf, NgIf } from '@angular/common';
 import { TaskItem, TasksService } from './tasks.service';
 import { Observable } from 'rxjs';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
@@ -18,7 +18,7 @@ const FILTER_STORAGE_KEY = 'taskflow.tasks.filters';
 @Component({
   selector: 'app-tasks-page',
   templateUrl: './tasks-page.html',
-  imports: [NgIf, AddTaskFormComponent],
+  imports: [NgIf, AddTaskFormComponent, NgForOf],
   styleUrl: './tasks-page.scss'
 })
 export class TasksPageComponent {
@@ -158,6 +158,10 @@ export class TasksPageComponent {
 
   private isStatusFilter(value: unknown): value is StatusFilter {
     return value === 'all' || value === 'todo' || value === 'doing' || value === 'done';
+  }
+
+  trackByKey(index: number, option: { key: string }) {
+    return option.key;
   }
 
   // - 页面刚初始化时，立刻发出当前 searchTerm
