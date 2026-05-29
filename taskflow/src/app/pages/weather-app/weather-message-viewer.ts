@@ -18,7 +18,7 @@ export class WeatherMessageViewerComponent {
   constructor(messageService: WeatherMessageService) {
     // 1. 直接在service 里面弄
     this.messageService = messageService;
-    // 2. 通过 event flow
+    // 2. 通过 event flow (message$ is asObservable())
     messageService.message$
       .pipe( // pipe(...) = 中间处理规则
         // 中文：每次收到 message，立刻显示到页面。

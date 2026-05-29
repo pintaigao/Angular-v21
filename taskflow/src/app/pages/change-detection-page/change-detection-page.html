@@ -1,0 +1,43 @@
+<section class="page">
+  <div class="intro">
+    <p class="kicker">Angular Core</p>
+    <h2>Change Detection + OnPush</h2>
+    <p>
+      This page uses ChangeDetectionStrategy.OnPush. Focus: what makes the template update.
+    </p>
+  </div>
+
+  <section class="change-demo">
+    <h3>1. Template event</h3>
+    <p>Normal property count: {{ normalCount }}</p>
+    <button
+      class="filter-btn"
+      type="button"
+      (click)="incrementNormalCount()">
+      Increment normal property
+    </button>
+  </section>
+
+  <section class="change-demo">
+    <h3>2. Signal state</h3>
+    <p>{{ signalSummary() }}</p>
+    <button
+      class="filter-btn"
+      type="button"
+      (click)="incrementSignalCount()">
+      Increment signal
+    </button>
+  </section>
+
+  <section class="change-demo">
+    <h3>3. Async update</h3>
+    <p>Signal message: {{ asyncSignalMessage() }}</p>
+    <p>Normal property message: {{ asyncNormalMessage }}</p>
+    <button
+      class="filter-btn"
+      type="button"
+      (click)="runAsyncDemo()">
+      Run setTimeout update
+    </button>
+  </section>
+</section>

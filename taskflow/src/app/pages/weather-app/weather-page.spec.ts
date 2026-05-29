@@ -77,6 +77,30 @@ describe('RxjsLabPageComponent', () => {
     expect(root.textContent).toContain('Typed: Austin');
   });
 
+  it('does not record the same city twice in a row', async () => {
+    const fixture = TestBed.createComponent(RxjsLabPageComponent);
+    const component = fixture.componentInstance;
+
+    component.setCity('Austin');
+    await sleep(300);
+
+    component.setCity('Austin');
+    await sleep(300);
+
+    expect(component.cityEvents()).toEqual(['Typed: Austin']);
+  });
+
+  it('records preset city button events through the same stream', async () => {
+    const fixture = TestBed.createComponent(RxjsLabPageComponent);
+    const component = fixture.componentInstance;
+
+    component.usePresetCity('Seattle');
+    await sleep(300);
+
+    expect(component.city()).toBe('Seattle');
+    expect(component.cityEvents()).toEqual(['Selected: Seattle']);
+  });
+
   it('shows a message sent through the shared RxJS service', () => {
     const fixture = TestBed.createComponent(RxjsLabPageComponent);
     fixture.detectChanges();
@@ -87,5 +111,32 @@ describe('RxjsLabPageComponent', () => {
 
     const root = fixture.nativeElement as HTMLElement;
     expect(root.textContent).toContain('Message: Weather message from sender');
+  });
+
+  it('pops up a toast when a message event is sent', () => {
+    const fixture = TestBed.createComponent(RxjsLabPageComponent);
+    fixture.detectChanges();
+
+    const sendButton = fixture.nativeElement.querySelector('.send-weather-message-btn') as HTMLButtonElement;
+    sendButton.click();
+    fixture.detectChanges();
+
+    const toast = fixture.nativeElement.querySelector('.weather-toast') as HTMLElement;
+    expect(toast.textContent).toContain('Weather message from sender');
+  });
+
+  it('hides the toast after the display time', async () => {
+    const fixture = TestBed.createComponent(RxjsLabPageComponent);
+    fixture.detectChanges();
+
+    const sendButton = fixture.nativeElement.querySelector('.send-weather-message-btn') as HTMLButtonElement;
+    sendButton.click();
+    fixture.detectChanges();
+
+    await sleep(3100);
+    fixture.detectChanges();
+
+    const toast = fixture.nativeElement.querySelector('.weather-toast') as HTMLElement | null;
+    expect(toast).toBeNull();
   });
 });

@@ -19,6 +19,8 @@ export class App {
   protected readonly navItems: NavItem[] = [
     { label: 'Tasks', hint: 'Step 2 starts here', path: '/tasks' },
     { label: 'RxJS Lab', hint: 'step by step', path: '/rxjs-lab' },
+    { label: 'Senior RxJS', hint: 'mapping', path: '/senior-rxjs' },
+    { label: 'Change Detection', hint: 'OnPush', path: '/change-detection' },
     { label: 'Learning', hint: 'Step map', path: '/learning' }
   ];
 }

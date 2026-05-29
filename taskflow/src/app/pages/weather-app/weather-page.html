@@ -1,4 +1,6 @@
 <section class="page">
+  <app-weather-toast/>
+
   <div class="intro">
     <p class="kicker">Practice Space</p>
     <h2>RxJS Lab</h2>
@@ -8,17 +10,55 @@
     </p>
   </div>
 
-  <label class="search-field">
-    City
-    <input
-      class="search-input"
-      type="text"
-      [value]="city()"
-      (input)="setCity($any($event.target).value)"/>
-  </label>
+  <app-weather-city-form
+    [city]="city()"
+    (cityChange)="setCity($event)"
+    (citySubmit)="submitCity($event)"
+    (manualFormChange)="recordManualFormChange($event)"/>
 
   <p>Current city: {{ city() }}</p>
   <p>{{ citySummary() }}</p>
+
+  <section class="weather-panel">
+    <h3>NgRx weather result</h3>
+
+    @if (weatherState().loading) {
+      <p class="loading-status">Loading weather...</p>
+    }
+
+    @if (weatherState().errorMessage) {
+      <p class="error-status">{{ weatherState().errorMessage }}</p>
+    }
+
+    @if (weatherState().report; as report) {
+      <p>{{ report.city }}: {{ report.condition }}, {{ report.temperature }}°F</p>
+    } @else {
+      <p class="no-result">Choose a preset city to load weather through NgRx.</p>
+    }
+  </section>
+
+  <section class="weather-panel">
+    <h3>Same Store state with async pipe</h3>
+
+    @if (weatherState$ | async; as asyncWeatherState) {
+      <p>Loading: {{ asyncWeatherState.loading }}</p>
+
+      @if (asyncWeatherState.report; as report) {
+        <p>{{ report.city }} from Observable: {{ report.condition }}</p>
+      }
+    }
+  </section>
+
+  <div class="filters">
+    @for (presetCity of presetCities; track presetCity) {
+      <button
+        class="filter-btn"
+        type="button"
+        (click)="usePresetCity(presetCity)">
+        {{ presetCity }}
+      </button>
+    }
+  </div>
 
   <ul>
     @for (event of cityEvents(); track event) {

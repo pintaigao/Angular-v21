@@ -139,6 +139,63 @@
     @apply border-teal-700 bg-teal-50 text-teal-800;
   }
 
+  .manual-form {
+    @apply flex flex-wrap items-end gap-2;
+  }
+
+  .weather-toast {
+    @apply fixed left-1/2 top-4 z-50 grid w-[min(22rem,calc(100vw-2rem))] -translate-x-1/2 gap-1 rounded-xl border border-teal-200 bg-white px-4 py-3 text-sm shadow-lg;
+  }
+
+  .weather-toast strong {
+    @apply text-teal-800;
+  }
+
+  .weather-toast span {
+    @apply text-slate-600;
+  }
+
+  .weather-panel {
+    @apply grid gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3;
+  }
+
+  .weather-panel h3 {
+    @apply m-0 text-base font-semibold;
+  }
+
+  .weather-panel p {
+    @apply m-0 text-sm text-slate-600;
+  }
+
+  .change-demo {
+    @apply grid gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3;
+  }
+
+  .change-demo h3 {
+    @apply m-0 text-base font-semibold;
+  }
+
+  .change-demo p {
+    @apply m-0 text-sm text-slate-600;
+  }
+
+  .rxjs-grid {
+    @apply grid gap-3 md:grid-cols-2;
+  }
+
+  .rxjs-demo {
+    @apply grid gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3;
+  }
+
+  .rxjs-demo h3 {
+    @apply m-0 text-base font-semibold;
+  }
+
+  .rxjs-demo p,
+  .rxjs-demo li {
+    @apply text-sm text-slate-600;
+  }
+
   .summary {
     @apply flex flex-wrap gap-3 text-sm text-slate-600;
   }

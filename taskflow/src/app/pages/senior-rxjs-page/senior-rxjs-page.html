@@ -1,0 +1,38 @@
+<section class="page">
+  <div class="intro">
+    <p class="kicker">Senior RxJS</p>
+    <h2>switchMap vs mergeMap</h2>
+    <p>
+      Click once to start three fake requests. switchMap keeps only the newest request. mergeMap lets all requests finish.
+    </p>
+  </div>
+
+  <button
+    class="filter-btn"
+    type="button"
+    (click)="runDemo()">
+    Run mapping demo
+  </button>
+
+  <section class="rxjs-grid">
+    <div class="rxjs-demo">
+      <h3>switchMap result</h3>
+      <p>Only the latest request should finish.</p>
+      <ul>
+        @for (result of switchMapResults(); track result) {
+          <li>{{ result }}</li>
+        }
+      </ul>
+    </div>
+
+    <div class="rxjs-demo">
+      <h3>mergeMap result</h3>
+      <p>All requests can finish.</p>
+      <ul>
+        @for (result of mergeMapResults(); track result) {
+          <li>{{ result }}</li>
+        }
+      </ul>
+    </div>
+  </section>
+</section>
